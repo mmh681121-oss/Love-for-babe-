@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Babe 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: sans-serif;
+  background: linear-gradient(135deg,#ffd6e9,#e8c5ff,#ffc4df);
+}
+
+.heart {
+  position: fixed;
+  color: #ec4899;
+  font-size: 22px;
+  animation: float 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from { transform: translateY(110vh) rotate(0); }
+  to { transform: translateY(-10vh) rotate(360deg); }
+}
+
+.card {
+  width: 88%;
+  max-width: 370px;
+  padding: 30px 20px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.8);
+  text-align: center;
+  box-shadow: 0 12px 35px #d77bb755;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #c04b9b;
+  font-size: 28px;
+}
+
+.bear {
+  font-size: 85px;
+  margin: 15px 0;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-10px); }
+}
+
+.question {
+  font-size: 22px;
+  color: #a044a5;
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+button {
+  border: none;
+  border-radius: 40px;
+  padding: 13px 28px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 12px #d68ad5;
+}
+
+#yes {
+  background: #a855f7;
+}
+
+#no {
+  background: #ec4899;
+  position: relative;
+}
+
+#result {
+  display: none;
+  color: #c02691;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+.small {
+  margin-top: 25px;
+  color: #bd77ad;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h1>For Babe 💗🤭</h1>
+
+  <div class="bear" id="bear">🧸💗</div>
+
+  <div id="main">
+    <div class="question">
+      ထားမသွားရဘူးနော်🥺
+    </div>
+
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">
+        YES 💗
+      </button>
+
+      <button id="no" onclick="sayNo()">
+        NO 🥺
+      </button>
+    </div>
+  </div>
+
+  <div id="result">
+    Yayyy! ကိုယ်အရမ်းပျော်သွားပြီ 💗
+    <div style="font-size:45px;margin-top:15px">
+      🥰💋💕
+    </div>
+  </div>
+
+  <div class="small">
+    Made with Love ♡ Just for you
+  </div>
+
+</div>
+
+<script>
+function sayYes() {
+  document.getElementById("main").style.display = "none";
+  document.getElementById("result").style.display = "block";
+  document.getElementById("bear").innerHTML = "🥰💗";
+}
+
+function sayNo() {
+  const no = document.getElementById("no");
+
+  no.style.position = "fixed";
+
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 60);
+
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+}
+
+for(let i=0;i<18;i++){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDelay = Math.random()*5 + "s";
+  heart.style.animationDuration = (4+Math.random()*4)+"s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
